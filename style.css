@@ -1,0 +1,273 @@
+:root {
+    --primary-red: #790505;
+    --secondary-red: #a00000;
+    --gold: #FFD700;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: padding 0.3s ease;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo Image Styling */
+.seal {
+    height: 60px; /* Default desktop height */
+    width: auto;
+    display: block;
+    transition: height 0.3s ease;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--white);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background-color: var(--white);
+    color: var(--primary-red);
+    border-color: var(--white);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* --- MAIN CONTENT --- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.content-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 800px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(139, 0, 0, 0.15);
+    overflow: hidden;
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-red), var(--secondary-red));
+    padding: 30px;
+    text-align: center;
+    color: var(--white);
+}
+
+.card-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeInDown 0.6s forwards;
+}
+
+.audio-wrapper {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 10px;
+    backdrop-filter: blur(5px);
+    max-width: 100%;
+}
+
+audio {
+    height: 30px;
+    outline: none;
+    max-width: 100%;
+}
+
+audio::-webkit-media-controls-panel {
+    background-color: #f0f0f0;
+}
+
+.card-body {
+    padding: 40px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.text-content {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    width: 100%;
+}
+
+.text-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hymn-text {
+    text-align: center;
+    white-space: pre-wrap;
+    font-style: italic;
+}
+
+.values-list {
+    list-style: none;
+    text-align: left;
+    display: inline-block;
+}
+
+.values-list li {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    padding-left: 20px;
+    border-left: 5px solid var(--primary-red);
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 1.5rem;
+    }
+    
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 600px) {
+    /* Resize logo for small screens */
+    .seal {
+        height: 40px; 
+    }
+
+    .brand-name {
+        font-size: 1.2rem;
+    }
+
+    /* Arrange buttons in a grid */
+    nav {
+        gap: 8px;
+    }
+
+    .nav-btn {
+        padding: 8px 15px;
+        font-size: 0.75rem; 
+        flex: 1 1 40%; /* Makes buttons 2x2 grid */
+        text-align: center;
+    }
+
+    /* Adjust Content spacing */
+    main {
+        padding: 20px 10px;
+    }
+
+    .content-card {
+        min-height: auto;
+    }
+
+    .card-header {
+        padding: 20px 15px;
+    }
+
+    .card-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .card-body {
+        padding: 25px 15px;
+    }
+
+    .text-content {
+        font-size: 1rem;
+    }
+
+    .values-list li {
+        font-size: 1.2rem;
+    }
+    
+    .hymn-text {
+        font-size: 0.95rem;
+    }
+    
+    audio {
+        width: 240px; 
+    }
+}

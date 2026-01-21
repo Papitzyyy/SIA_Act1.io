@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVSU Information Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_long_white_wo-slogan.png" alt="EVSU Seal" class="seal">
+           
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="updateContent('mission', this)">Mission</button>
+            <button class="nav-btn" onclick="updateContent('vision', this)">Vision</button>
+            <button class="nav-btn" onclick="updateContent('values', this)">Core Values</button>
+            <button class="nav-btn" onclick="updateContent('hymn', this)">EVSU Hymn</button>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-card">
+            <div class="card-header">
+                <h1 id="main-title">MISSION</h1>
+                <div class="audio-wrapper">
+                    <audio id="audio-player" controls>
+                        <source id="audio-source" src="mission.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="text-container" class="text-content visible">
+                    Develop Competent and Productive Professionals with Positive Values for Sustainable Development.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
